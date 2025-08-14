@@ -324,11 +324,7 @@ export default function CalendarPage({ selectedTerm, terms = [] /* optionally pa
           )}
 
           <div className="flex items-center space-x-4">
-            <input
-              type="text"
-              placeholder="Search..."
-              className="p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+           
 
             <button
               type="button"
