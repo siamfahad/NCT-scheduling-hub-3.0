@@ -78,25 +78,6 @@ const Staff = () => {
         }
     }, [selectedDateInput]);
     
-    // Role check (assuming role 1 is authorized)
-    // This block now renders a custom "Access Denied" message instead of calling notFound()
-    if (role !== 1 && role !== undefined) {
-        return (
-            <Layout>
-                <Section title={"Access Denied"}>
-                    <div className="flex flex-col items-center justify-center h-full py-20 text-center">
-                        <h2 className="text-3xl font-bold text-gray-800 mb-4">Permission Denied</h2>
-                        <p className="text-gray-600 mb-6">You do not have the necessary permissions to view this page.</p>
-                        <p className="text-sm text-gray-500">
-                            Your current role: <span className="font-semibold">{role === null ? 'Not Logged In' : role}</span>.
-                            This page requires role: <span className="font-semibold">1 (Staff)</span>.
-                        </p>
-                    </div>
-                </Section>
-            </Layout>
-        );
-    }
-
     // Fetch schedule data on component mount
     useEffect(() => {
         getSchedule()

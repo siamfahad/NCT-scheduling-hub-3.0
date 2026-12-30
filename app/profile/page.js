@@ -5,7 +5,7 @@ import { useUserRole } from '@/components/UserContext';
 import React, { useState } from 'react'
 
 const Profile = () => {
-    const { userName, email, password } = useUserRole();
+    const { userName, email, mode } = useUserRole();
     const [currentPassword, setCurrentPassword] = useState("");
     const [newPassword, setNewPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
@@ -15,10 +15,6 @@ const Profile = () => {
         e.preventDefault();
         setMessage("");
 
-        if (password != currentPassword) {
-            setMessage("Current Password is incorrect. Try Again!");
-            return;
-        }
         if (newPassword !== confirmPassword) {
             setMessage("New passwords do not match.");
             return;
@@ -59,11 +55,11 @@ const Profile = () => {
                     </div>
 
                     {/* Change Password Form */}
-                    <form onSubmit={e => handlePasswordChange(e)}>
+                    {mode !== "demo" && <form onSubmit={e => handlePasswordChange(e)}>
                         <div className="mb-4">
                             <label className="block font-medium">Current Password</label>
                             <input
-                                type="text"
+                                type="password"
                                 value={currentPassword}
                                 onChange={(e) => setCurrentPassword(e.target.value)}
                                 required
@@ -73,7 +69,7 @@ const Profile = () => {
                         <div className="mb-4">
                             <label className="block font-medium">New Password</label>
                             <input
-                                type="text"
+                                type="password"
                                 value={newPassword}
                                 onChange={(e) => setNewPassword(e.target.value)}
                                 required
@@ -83,7 +79,7 @@ const Profile = () => {
                         <div className="mb-4">
                             <label className="block font-medium">Confirm New Password</label>
                             <input
-                                type="text"
+                                type="password"
                                 value={confirmPassword}
                                 onChange={(e) => setConfirmPassword(e.target.value)}
                                 required
@@ -95,7 +91,7 @@ const Profile = () => {
                         <button type="submit" className="btn-primary w-full mt-2">
                             Update Password
                         </button>
-                    </form>
+                    </form>}
                 </div>
             </Section>
         </Layout>

@@ -1,5 +1,5 @@
 'use client'
-import { AddBtn, DeleteBtn } from '@/components/design/Icons'
+import { AddBtn, DeleteBtn } from '@/components/design/icons'
 import Section from '@/components/Section'
 import React, { useContext, useEffect, useState } from 'react'
 import { Button } from "@/components/ui/button"

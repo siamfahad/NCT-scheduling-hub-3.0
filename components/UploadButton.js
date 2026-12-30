@@ -35,6 +35,7 @@ const UploadButton = ({
             getData();
             alert("File Uploaded Successfully!");
         }
+        else { const error = await res.json(); alert(error.error || "Upload failed"); return; }
         setSelectedFile(null);
         setSelectedFileName("");
     };
@@ -45,7 +46,7 @@ const UploadButton = ({
                 <img src="./svg/upload.svg" alt="" />
                 <p className="mb-1 text-gray-500 font-semibold ">Click to upload</p>
                 <p className="text-xs text-gray-500">
-                    .xlsx (Excel file only)
+                    XLSX / CSV · max 1 MB
                 </p>
                 <input type="file" hidden
                     onChange={e => handleFileChange(e)} />

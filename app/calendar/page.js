@@ -206,8 +206,8 @@ export default function CalendarPage() {
               instructor_name,
             } = item;
 
-            const startDateTimeString = `${date}T${start_time}`;
-            const endDateTimeString = `${date}T${end_time}`;
+            const startDateTimeString = `${date || item.start_date}T${start_time}`;
+            const endDateTimeString = `${date || item.end_date || item.start_date}T${end_time}`;
 
             const startMoment = moment(startDateTimeString);
             const endMoment = moment(endDateTimeString);
@@ -283,7 +283,7 @@ export default function CalendarPage() {
   // Effect to fetch user-created 'My To Do' events from the backend database
   const fetchMyTodoEventsFromDb = useCallback(async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/events');
+      const response = await fetch('/api/events');
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
@@ -503,7 +503,7 @@ export default function CalendarPage() {
         let eventId = editingEvent ? editingEvent.id : null;
 
         if (editingEvent) {
-          response = await fetch(`http://localhost:5000/api/events/${eventId}`, {
+          response = await fetch(`/api/events/${eventId}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(eventDataToSend),
@@ -511,7 +511,7 @@ export default function CalendarPage() {
           setAnimationMessage('Event Updated Successfully!');
           setAnimationColor(tempEventColor); // Set color to selected event color
         } else {
-          response = await fetch('http://localhost:5000/api/events', {
+          response = await fetch('/api/events', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(eventDataToSend),
@@ -530,7 +530,7 @@ export default function CalendarPage() {
         if (tempShareRecipientEmails && eventId) {
           const shareEmailsArray = tempShareRecipientEmails.split(',').map(email => email.trim()).filter(email => email.length > 0);
           if (shareEmailsArray.length > 0) {
-            const shareResponse = await fetch(`http://localhost:5000/api/events/${eventId}/share`, {
+            const shareResponse = await fetch(`/api/events/${eventId}/share`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ recipientEmails: shareEmailsArray }),
@@ -538,7 +538,7 @@ export default function CalendarPage() {
 
             if (!shareResponse.ok) {
               console.error('Error sharing event:', await shareResponse.json());
-              // alert('Event saved, but failed to share event. Please check console for details.'); // Removed alert for smoother flow
+              alert('Event saved. Email sharing is not configured on this deployment.');
             } else {
               console.log('Event shared successfully!');
             }
@@ -573,7 +573,7 @@ export default function CalendarPage() {
     }
 
     try {
-      const response = await fetch(`http://localhost:5000/api/events/${editingEvent.id}`, {
+      const response = await fetch(`/api/events/${editingEvent.id}`, {
         method: 'DELETE',
       });
 
@@ -622,14 +622,14 @@ export default function CalendarPage() {
     };
 
     try {
-      const response = await fetch('http://localhost:5000/api/subscribe', {
+      const response = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(subscriptionData),
       });
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${res.status}`);
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
 
       const result = await response.json();
@@ -745,7 +745,7 @@ export default function CalendarPage() {
         {/* Search feedback message */}
         {searchQuery && (
           <div className="mb-4 text-center text-gray-600">
-            Searching for: "{searchQuery}" - Found {allEvents.length} events.
+            Searching for: &quot;{searchQuery}&quot; - Found {allEvents.length} events.
           </div>
         )}
 

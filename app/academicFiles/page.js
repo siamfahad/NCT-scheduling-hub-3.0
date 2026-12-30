@@ -53,7 +53,7 @@ const AcademicFiles = () => {
                             </div>
                             <div className='flex gap-2'>
                                 {role == 1 && <DeleteBtn onClickFunc={() => deleteFile(file.name)} bg={true} />}
-                                <a href={`./uploads/academic_files/${file.name}`} className='btn-primary'>
+                                <a href={`/api/academicFiles/download?name=${encodeURIComponent(file.name)}`} className='btn-primary'>
                                     <img src="./svg/download.svg" alt="download icon" />
                                 </a>
                             </div>

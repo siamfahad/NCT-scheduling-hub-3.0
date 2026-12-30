@@ -98,30 +98,7 @@ export default function InventoryApp() {
 
   // Effect to load data from localStorage on initial component mount
   useEffect(() => {
-    try {
-      const storedStationery = localStorage.getItem('stationeryInventory');
-      const storedMerchandise = localStorage.getItem('merchandiseInventory');
-
-      if (storedStationery) {
-        setStationeryItems(JSON.parse(storedStationery));
-      } else {
-        setStationeryItems(initialStationery);
-      }
-
-      if (storedMerchandise) {
-        setMerchandiseItems(JSON.parse(storedMerchandise));
-      } else {
-        setMerchandiseItems(initialMerchandise);
-      }
-    } catch (e) {
-      console.error("Error loading from localStorage", e);
-      setError("Failed to load saved data. Using default inventory.");
-      setStationeryItems(initialStationery);
-      setMerchandiseItems(initialMerchandise);
-    } finally {
-      setIsLoading(false);
-    }
-
+    fetch('/api/inventory').then(async r=>{if(!r.ok)throw Error('Unable to load inventory');return r.json();}).then(data=>{setStationeryItems(data.stationery);setMerchandiseItems(data.merchandise);setInventoryReady(true);}).catch(e=>setError(e.message)).finally(()=>setIsLoading(false));
     // Load the XLSX library for Excel export
     if (typeof window !== 'undefined' && typeof window.XLSX === 'undefined') {
         const script = document.createElement('script');
@@ -144,15 +121,12 @@ export default function InventoryApp() {
     }
   }, []);
 
-  // Effect to save data to localStorage whenever stationeryItems or merchandiseItems changes
-  useEffect(() => {
-    if (stationeryItems.length > 0) {
-      localStorage.setItem('stationeryInventory', JSON.stringify(stationeryItems));
-    }
-    if (merchandiseItems.length > 0) {
-      localStorage.setItem('merchandiseInventory', JSON.stringify(merchandiseItems));
-    }
-  }, [stationeryItems, merchandiseItems]);
+  const [inventoryReady,setInventoryReady]=useState(false);
+  useEffect(()=>{
+    if(!inventoryReady)return;
+    const timer=setTimeout(()=>fetch('/api/inventory',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({stationery:stationeryItems,merchandise:merchandiseItems})}).then(r=>{if(!r.ok)throw Error('Inventory could not be saved');}).catch(e=>setError(e.message)),400);
+    return ()=>clearTimeout(timer);
+  },[stationeryItems,merchandiseItems,inventoryReady]);
 
   const handleAddItem = async (e) => {
     e.preventDefault();
@@ -271,8 +245,8 @@ export default function InventoryApp() {
   };
 
   const resetInventory = () => {
-    localStorage.removeItem('stationeryInventory');
-    localStorage.removeItem('merchandiseInventory');
+
+
     setStationeryItems(initialStationery);
     setMerchandiseItems(initialMerchandise);
     setIsResetConfirmModalOpen(false);

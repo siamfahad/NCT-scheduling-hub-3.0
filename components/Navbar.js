@@ -7,14 +7,13 @@ import { useUserRole } from './UserContext'; // Assuming UserContext is correctl
 const Navbar = () => {
     const pathName = usePathname();
     const router = useRouter();
-    const { role } = useUserRole();
+    const { role, logout } = useUserRole();
 
     const inactiveLink = `text-gray-300 flex gap-3 py-2 px-2.5 rounded-l-lg text-center hover:text-white ml-3 transition`;
     const activeLink = inactiveLink + ' invert bg-black';
 
     const signOut = () => {
-        localStorage.removeItem('user');
-        router.push('/');
+        logout();
     };
 
     return (
@@ -150,7 +149,7 @@ const Navbar = () => {
                     </Link>
 
                     <button className={inactiveLink} onClick={() => signOut()}>
-                        <img className="invert" src="./navbar/signout.svg" width={25} height={25} alt="Sign Out Icon" />
+                        <img className="invert" src="./navbar/signOut.svg" width={25} height={25} alt="Sign Out Icon" />
                         Sign out
                     </button>
                 </div>

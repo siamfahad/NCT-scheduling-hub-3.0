@@ -8,7 +8,7 @@ import * as XLSX from "xlsx";
 import NoteInput from "../../components/NoteInput";
 
 import "react-big-calendar/lib/css/react-big-calendar.css";
-import "./calendar-overrides.css";
+import "./Calendar-overrides.css";
 
 const localizer = momentLocalizer(moment);
 
@@ -86,10 +86,10 @@ export default function CalendarPage({ selectedTerm, terms = [] /* optionally pa
     if (!file) return;
 
     const formData = new FormData();
-    formData.append("scheduleFile", file);
+    formData.append("file", file);
 
     try {
-      const response = await fetch("/api/upload-schedule", {
+      const response = await fetch("/api/upload/schedule", {
         method: "POST",
         body: formData,
       });

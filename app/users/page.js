@@ -2,16 +2,13 @@
 import React, { useEffect, useState } from "react";
 import Layout from "@/components/design/Layout";
 import Section from "@/components/Section";
-import { DeleteBtn, EditBtn } from "@/components/design/Icons";
+import { DeleteBtn, EditBtn } from "@/components/design/icons";
 import { useUserRole } from "@/components/UserContext";
 import { notFound } from "next/navigation";
 
 const Users = () => {
     const { role } = useUserRole();
 
-    if (role !== 1) {
-        return notFound(); // Triggers Next.js's built-in 404 page
-    }
 
     const [users, setUsers] = useState([]);
     const [displayData, setDisplayData] = useState(users);
@@ -91,7 +88,7 @@ const Users = () => {
         const displayData = {
             username: user.username,
             email: user.email,
-            password: user.password,
+            password: "",
             role: user.role
         }
         setFormData(displayData);
@@ -121,6 +118,7 @@ const Users = () => {
             alert("Successfully Updated.")
         }
 
+        if(!res.ok){alert((await res.json()).error || "Unable to save user");return;}
         getUsers(); // get the updated changes
         resetForm();
     };
@@ -141,6 +139,7 @@ const Users = () => {
     const resetForm = () => {
         setFormData({ username: "", email: "", password: "", role: "" });
         setDynamicText("Add");
+        setSelectedUserId(0);
     }
     const deleteRequest = async (id) => {
         console.log(id);
@@ -175,8 +174,8 @@ const Users = () => {
                         <input type="email" name="email" className=" w-full"
                             required value={formData.email} onChange={handleChange} placeholder="Email"
                         />
-                        <input type="text" name="password" className=" w-full"
-                            required value={formData.password} onChange={handleChange} placeholder="Password"
+                        <input type="password" name="password" className=" w-full"
+                            required={!selectedUserId} minLength={12} value={formData.password} onChange={handleChange} placeholder="Password"
                         />
                         <select name="role" className="input  w-1/2"
                             required value={formData.role} onChange={handleChange}
@@ -199,7 +198,7 @@ const Users = () => {
                             <tr>
                                 <th onClick={() => handleSort("name")}>Name</th>
                                 <th>Email</th>
-                                <th>Passwords</th>
+                                
                                 <th>Role</th>
                                 <th>Actions</th>
                             </tr>
@@ -210,7 +209,7 @@ const Users = () => {
                                 <tr key={user.id}>
                                     <td>{user.username}</td>
                                     <td>{user.email}</td>
-                                    <td>{user.password}</td>
+                                    
                                     <td>{user.role}</td>
                                     <td className="flex gap-3">
                                         <EditBtn onClickFunc={() => editUser(user)} />

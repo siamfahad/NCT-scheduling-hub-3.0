@@ -30,9 +30,6 @@ const Schedules = () => {
     // No longer need useRouter for internal toggling
     // const router = useRouter();
 
-    if (role !== 1) {
-        return notFound();
-    }
     const [selectedTerm, setSelectedTerm] = useState("winter_2025");
     const [terms, setTerms] = useState([])
     const [scheduleInfo, setScheduleInfo] = useState([]);
