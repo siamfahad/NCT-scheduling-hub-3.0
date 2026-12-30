@@ -116,7 +116,7 @@ const AnnounceContent = ({ className, hideUsername, buttons }) => {
                             <p>{item.description}</p>
                         </div>
                         <div className="flex items-end gap-3 flex-col">
-                            <div>Posted On: {item.dateCreated.split('T')[0]}</div>
+                            <div>Posted On: {String(item.dateCreated || item.date || '').split('T')[0]}</div>
                             {role == 1 && buttons && <DeleteBtn onClickFunc={() => deleteAnnouncement(item.id)} />}
                         </div>
                     </div>
